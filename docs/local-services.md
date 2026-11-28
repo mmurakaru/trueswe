@@ -27,9 +27,9 @@ Open [local Langfuse](http://localhost:3035).
 Sign in as `developer@trueswe.local` with `LANGFUSE_LOCAL_PASSWORD` from `.env`.
 Enable Skill Management in account Feature Preview, and V4 Preview if the interface requests it.
 
-The Compose project runs Langfuse 4.76.0 with persistent PostgreSQL, ClickHouse, Redis, and MinIO volumes.
+The Compose project runs Langfuse 4.88.0 with persistent PostgreSQL, ClickHouse, Redis, and MinIO volumes.
 Only loopback ports 3035 and 3036 are published.
-Image digests follow the [official deployment](https://github.com/langfuse/langfuse/blob/v4.76.0/docker-compose.yml).
+Image digests follow the [official deployment](https://github.com/langfuse/langfuse/blob/v4.88.0/docker-compose.yml).
 The runner checks local readiness before starting work.
 
 ## Stop

@@ -1,6 +1,6 @@
 {
-  "source": "https://github.com/langfuse/langfuse/blob/v4.76.0/packages/shared/src/features/skills/types.ts",
-  "version": "4.76.0",
+  "source": "https://github.com/langfuse/langfuse/blob/v4.88.0/packages/shared/src/features/skills/types.ts",
+  "version": "4.88.0",
   "caseInsensitive": true,
   "extensionlessAllowed": false,
   "extensions": [
