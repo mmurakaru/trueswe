@@ -1,0 +1,76 @@
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 10
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        patterns: ["*"]
+
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 20
+    cooldown:
+      semver-major-days: 14
+      semver-minor-days: 7
+      semver-patch-days: 3
+    rebase-strategy: "disabled"
+    ignore:
+      # @langfuse/otel 6.x peers on OpenTelemetry 2.x and API <1.10; hold the 3.x line until it supports it.
+      - dependency-name: "@opentelemetry/*"
+        update-types: ["version-update:semver-major"]
+    groups:
+      langfuse:
+        patterns: ["@langfuse/*"]
+      opentelemetry:
+        patterns: ["@opentelemetry/*"]
+      oxc:
+        patterns: ["oxlint", "oxfmt"]
+      typescript:
+        patterns: ["typescript", "@types/*"]
+      changesets:
+        patterns: ["@changesets/*"]
+
+  - package-ecosystem: "docker-compose"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 10
+    cooldown:
+      semver-major-days: 14
+      semver-minor-days: 7
+      semver-patch-days: 3
+    rebase-strategy: "disabled"
+    ignore:
+      # Langfuse validates this stack against PostgreSQL 17, Redis 7, and ClickHouse 26.3; majors need data migrations.
+      - dependency-name: "postgres"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "redis"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "clickhouse/clickhouse-server"
+        versions: [">=26.4"]
+    groups:
+      langfuse:
+        patterns: ["langfuse/*", "docker.langfuse.com/langfuse/*"]
+
+  - package-ecosystem: "docker"
+    directories:
+      - "/tasks/smoke/environment"
+      - "/tasks/smoke/tests"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 10
+    cooldown:
+      semver-major-days: 14
+      semver-minor-days: 7
+      semver-patch-days: 3
+    rebase-strategy: "disabled"
+    groups:
+      smoke-task-images:
+        patterns: ["*"]

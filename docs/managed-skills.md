@@ -25,7 +25,7 @@ Instruction comparisons require identical resolved skill versions in both varian
 
 ## Bundle limits
 
-[Langfuse 4.76.0](https://github.com/langfuse/langfuse/blob/v4.76.0/packages/shared/src/features/skills/types.ts) accepts at most 200 files and 1,000,000 UTF-8 bytes per version.
+[Langfuse 4.88.0](https://github.com/langfuse/langfuse/blob/v4.88.0/web/src/env.mjs) accepts at most 200 files and 1,000,000 UTF-8 bytes per version by default.
 TrueSWE checks complete bundles, supported extensions, and relative resource links before publication.
 Binary files, symbolic links, empty directories, executable files, and broken links produce an error.
 Use an explicit interpreter for non-executable script sources and external URLs for resources outside the bundle.
