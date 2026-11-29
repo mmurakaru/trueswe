@@ -20,7 +20,7 @@ jobs:
       - uses: actions/setup-node@v7.1.0
         with:
           node-version-file: .node-version
-      - uses: pnpm/action-setup@9bbca1e9dc2902adb87e8780fe5c98796985a62d
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
       - run: pnpm install --frozen-lockfile
       - uses: changesets/action@v2.1.2
         with:
@@ -50,7 +50,7 @@ jobs:
         if: steps.release.outputs.ready == 'true'
         with:
           node-version-file: .node-version
-      - uses: pnpm/action-setup@9bbca1e9dc2902adb87e8780fe5c98796985a62d
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
         if: steps.release.outputs.ready == 'true'
       - if: steps.release.outputs.ready == 'true'
         run: pnpm install --frozen-lockfile
