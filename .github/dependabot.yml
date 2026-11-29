@@ -43,9 +43,7 @@ updates:
       interval: "weekly"
     open-pull-requests-limit: 10
     cooldown:
-      semver-major-days: 14
-      semver-minor-days: 7
-      semver-patch-days: 3
+      default-days: 7
     rebase-strategy: "disabled"
     ignore:
       # Langfuse validates this stack against PostgreSQL 17, Redis 7, and ClickHouse 26.3; majors need data migrations.
@@ -67,9 +65,7 @@ updates:
       interval: "weekly"
     open-pull-requests-limit: 10
     cooldown:
-      semver-major-days: 14
-      semver-minor-days: 7
-      semver-patch-days: 3
+      default-days: 7
     rebase-strategy: "disabled"
     groups:
       smoke-task-images:
