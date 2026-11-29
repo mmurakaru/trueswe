@@ -1,5 +1,12 @@
 # trueswe
 
+## 0.2.1
+
+### Patch Changes
+
+- 192ee1d: Use a seven-day Dependabot cooldown for Docker and Docker Compose image updates.
+- f943093: Update dependencies, Node, pnpm, and the local Langfuse stack to their latest compatible releases, and add Dependabot for npm, GitHub Actions, and container images.
+
 ## 0.2.0
 
 ### Minor Changes
