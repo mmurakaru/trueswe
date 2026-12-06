@@ -11,9 +11,14 @@ test("CLI serializes cold compilation and recompiles changed Bend source", async
   const directory = await mkdtemp(join(tmpdir(), "trueswe-cli-cache-"));
   try {
     const application = join(directory, "application");
-    await mkdir(join(application, "scripts"), { recursive: true });
+    const sourcePath = join(application, "src/main.bend");
+    const source = 'import Base\n\ndef main() -> IO(Unit):\n  IO.print("Initial source")\n';
     await Promise.all([
-      cp("src", join(application, "src"), { recursive: true }),
+      mkdir(join(application, "scripts"), { recursive: true }),
+      mkdir(join(application, "src"), { recursive: true }),
+    ]);
+    await Promise.all([
+      writeFile(sourcePath, source),
       cp("helpers", join(application, "helpers"), { recursive: true }),
       cp("scripts/run-bend.ts", join(application, "scripts/run-bend.ts")),
       cp("package.json", join(application, "package.json")),
@@ -48,17 +53,14 @@ test("CLI serializes cold compilation and recompiles changed Bend source", async
     const outputs: string[] = [];
     for (const start of starts) {
       if (start.status === "rejected") throw start.reason;
+      assert.equal(start.value.timedOut, false, "Cold compilation exceeded the subprocess timeout");
       assert.equal(start.value.status, 0, start.value.errors);
       outputs.push(start.value.output);
     }
+    assert.match(outputs[0]!, /^Initial source/);
     assert.equal(outputs[0], outputs[1]);
     assert.equal((await readFile(counter, "utf8")).trim().split("\n").length, 1);
-    const sourcePath = join(application, "src/main.bend");
-    const source = await readFile(sourcePath, "utf8");
-    await writeFile(
-      sourcePath,
-      source.replace('IO.print("TrueSWE\\n\\nUsage', 'IO.print("Updated source\\n\\nUsage'),
-    );
+    await writeFile(sourcePath, source.replace("Initial source", "Updated source"));
     const changed = spawnSync(
       process.execPath,
       [join(application, "scripts/run-bend.ts"), "--help"],
