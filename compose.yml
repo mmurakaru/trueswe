@@ -67,7 +67,7 @@ services:
       timeout: 3s
       retries: 30
   clickhouse:
-    image: docker.io/clickhouse/clickhouse-server:26.3.69.4@sha256:7b3e407d2ca6f7ce9461905ae5dad5ce6c123987665f385968d5d4bae82109ab
+    image: docker.io/clickhouse/clickhouse-server:26.3.73.9@sha256:8af86c531947da69d304b0e372313538401e20d384578404986e4ff993f7e671
     user: "101:101"
     environment:
       CLICKHOUSE_USER: trueswe
