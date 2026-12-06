@@ -1,5 +1,11 @@
 # trueswe
 
+## 0.2.2
+
+### Patch Changes
+
+- e7ea1ce: Stabilize the concurrent cold compilation check on slower runners.
+
 ## 0.2.1
 
 ### Patch Changes
