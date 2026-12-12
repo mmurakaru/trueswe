@@ -39,8 +39,8 @@
     "@types/mdast": "4.0.4",
     "@types/node": "26.6.11",
     "@types/proper-lockfile": "4.1.4",
-    "oxfmt": "0.80.0",
-    "oxlint": "1.95.0",
+    "oxfmt": "0.81.0",
+    "oxlint": "1.96.0",
     "typescript": "7.0.2"
   },
   "engines": {
