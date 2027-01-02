@@ -1,5 +1,13 @@
 # trueswe
 
+## 0.2.2
+
+### Patch Changes
+
+- e7ea1ce: Stabilize the concurrent cold compilation check on slower runners.
+- 1f32946: Update the Langfuse SDK, local ClickHouse and MinIO images, smoke task images and development tools.
+- 18b4aa7: Update the OpenTelemetry trace SDK to 2.12.2, and Oxlint and Oxfmt.
+
 ## 0.2.1
 
 ### Patch Changes
